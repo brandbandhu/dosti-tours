@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;700&family=Yellowtail&family=Caveat:wght@700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-deep-blue: #0A2E5D;
+  --color-ocean-blue: #0E6EFF;
+  --color-gold: #F4B400;
+  --color-bg-soft: #F8F9FB;
+
+  --font-sans: "Helvetica Neue", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Georgia", "Playfair Display", ui-serif, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-cursive: "Yellowtail", "Caveat", cursive;
+}
+
+/* Custom visual micro-animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes flowingDash {
+  to {
+    stroke-dashoffset: -120px;
+  }
+}
+
+@keyframes floatDynamic {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(12px) rotate(-1deg);
+  }
+}
+
+.animate-flowing-path {
+  stroke-dasharray: 60 40;
+  animation: flowingDash 6s linear infinite;
+}
+
+.animate-flowing-path-fast {
+  stroke-dasharray: 40 20;
+  animation: flowingDash 3s linear infinite;
+}
+
+.animate-float-ribbon {
+  animation: floatDynamic 8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-float-ribbon-reverse {
+  animation: floatReverse 10s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-up {
+  animation: scaleUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Base style resets to align with Apple and Airbnb luxury */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-soft);
+  color: #333333;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}
+

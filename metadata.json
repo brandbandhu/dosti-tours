@@ -1,0 +1,6 @@
+{
+  "name": "Dosti Tour And Travels",
+  "description": "Discover luxury journeys with Dosti Tour And Travels. Explore premium international, domestic, and pilgrimage packages with world-class personalized booking and travel services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
